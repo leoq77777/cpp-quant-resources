@@ -1,35 +1,31 @@
 # C++ at the trading firms
 
-A static directory of public talks, posts, code, puzzles, and career notes from trading firms that hire for C++. Jane Street is included only as an OCaml contrast.
+Public talks, posts, code, puzzles, and guides from the trading firms that hire for C++.
+
+**[Browse the shelf](https://leoq77777.github.io/cpp-quant-resources/)**
+
+## What's inside
+
+331 public resources.
+
+**Firms:** Hudson River Trading (35), Jump Trading, including Jump Crypto and Firedancer (104), Citadel Securities (5), Optiver (80), IMC Trading (37), Tower Research (4), Virtu (5), DRW (21), Akuna Capital (4), Susquehanna (23). Jane Street (13) is included only as an OCaml contrast.
+
+| Kind | Count |
+| --- | ---: |
+| Blog post | 210 |
+| Guide | 51 |
+| Code | 34 |
+| Career | 13 |
+| Talk | 11 |
+| Podcast | 5 |
+| Puzzle | 5 |
+| Tool | 1 |
+| Video | 1 |
+
+Filter by firm, topic, and kind. Sort the list, start from six picked items, or hit Surprise me. Copy a study prompt for one item, or tick several and copy one prompt that covers all of them.
+
+## Adding a resource
+
+Edit [`data/resources.json`](data/resources.json) and open a pull request. Each entry needs a real title and a working public URL.
 
 Independent list. Not affiliated with any of these firms. All resources are publicly available.
-
-## Run locally
-
-```bash
-npm install
-npm run dev
-```
-
-The dev server uses the GitHub Pages base path, so open http://127.0.0.1:5173/cpp-quant-resources/. Production build:
-
-```bash
-npm run build
-npm run preview
-```
-
-## Data
-
-`data/resources.json` is the catalog. Regenerate it with:
-
-```bash
-python3 scripts/build_resources.py
-```
-
-The script reads public sitemaps and pages, keeps the HTTP status, and drops anything that does not return a real page. Titles and blurbs come from those pages. Star counts come from the GitHub API. A view count is stored only when a YouTube page returned one. Key lessons are written in `scripts/build_resources.py` only for sources that were actually read.
-
-## Deploy
-
-GitHub Pages serves this as a project site. `vite.config.ts` sets `base` to `/cpp-quant-resources/`. `.github/workflows/pages.yml` builds `dist` and deploys it with `actions/deploy-pages`.
-
-On the public GitHub repo, set Settings → Pages → Build and deployment → Source to **GitHub Actions**. Pushes to `main` then publish `https://<user>.github.io/cpp-quant-resources/`.
