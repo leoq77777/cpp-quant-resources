@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-The app is at http://127.0.0.1:5173. Production build:
+The dev server uses the GitHub Pages base path, so open http://127.0.0.1:5173/cpp-quant-resources/. Production build:
 
 ```bash
 npm run build
@@ -30,11 +30,6 @@ The script reads public sitemaps and pages, keeps the HTTP status, and drops any
 
 ## Deploy
 
-The site is a Vite static build. On Vercel:
+GitHub Pages serves this as a project site. `vite.config.ts` sets `base` to `/cpp-quant-resources/`. `.github/workflows/pages.yml` builds `dist` and deploys it with `actions/deploy-pages`.
 
-1. Import the repository.
-2. Framework preset: Vite.
-3. Build command: `npm run build`.
-4. Output directory: `dist`.
-
-No environment variables are required. GitHub Pages works the same way if the build output is published from `dist`.
+On the public GitHub repo, set Settings → Pages → Build and deployment → Source to **GitHub Actions**. Pushes to `main` then publish `https://<user>.github.io/cpp-quant-resources/`.
