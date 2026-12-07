@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>C++ at the trading firms</title>
+    <meta
+      name="description"
+      content="A public directory of talks, posts, repos, and puzzles from the trading firms that hire for C++."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%231a1814' width='32' height='32' rx='4'/%3E%3Ctext x='5' y='22' fill='%23f3efe6' font-family='Georgia' font-size='16'%3EC%2B%2B%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#catalog">Skip to the list</a>
+    <header class="hero">
+      <p class="eyebrow">Public learning shelf</p>
+      <h1>C++ at the trading firms.</h1>
+      <p class="lede" id="lede"></p>
+      <div class="stat-row" id="stat-row"></div>
+    </header>
+
+    <section class="firms" aria-label="Filter by firm">
+      <div class="firm-row" id="firm-row"></div>
+    </section>
+
+    <section class="start" id="start" aria-labelledby="start-heading"></section>
+
+    <section class="catalog" id="catalog">
+      <div class="catalog-head">
+        <h2>The full shelf</h2>
+        <p id="showing"></p>
+      </div>
+      <div class="controls">
+        <label class="search">
+          <span class="sr">Search</span>
+          <input id="search" type="search" placeholder="Search titles, firms, blurbs" autocomplete="off" />
+        </label>
+        <label class="sort">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="best">Best first</option>
+            <option value="watched">Most watched</option>
+            <option value="alpha">A to Z</option>
+          </select>
+        </label>
+        <button type="button" id="surprise" class="btn ghost">Surprise me</button>
+      </div>
+      <p class="sort-note" id="sort-note" hidden>
+        Most watched uses a view count only when a YouTube page returned one. GitHub stars are shown on repos and are not treated as views.
+      </p>
+      <div class="filter-block">
+        <p class="filter-label">Topic</p>
+        <div class="chips" id="topic-chips"></div>
+      </div>
+      <div class="filter-block">
+        <p class="filter-label">Kind</p>
+        <div class="chips" id="kind-chips"></div>
+      </div>
+      <div id="list" class="list"></div>
+      <p id="empty" class="empty" hidden>Nothing matches these filters.</p>
+    </section>
+
+    <footer class="site-footer">
+      <p>Independent list. Not affiliated with any of these firms. All resources are publicly available.</p>
+      <p class="footer-small">
+        Best first is a curated learning order, not a popularity ranking. A view count or a star count is shown only when it was fetched from the public page. Key lessons are written only where the talk, transcript, or article text was actually read.
+      </p>
+    </footer>
+
+    <div id="selection" class="selection" hidden>
+      <p id="selection-count"></p>
+      <button type="button" id="copy-combined" class="btn solid">Copy combined prompt</button>
+      <button type="button" id="clear-selection" class="btn ghost">Clear</button>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
